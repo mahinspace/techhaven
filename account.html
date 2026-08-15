@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Account — TechHaven Premium Electronics Store</title>
+  <meta name="description" content="Your TechHaven account — profile and order history." />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231A1A24'/%3E%3Ctext x='16' y='22' font-size='16' font-family='Arial' font-weight='bold' fill='%23F7F2E6' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="auth.css" />
+</head>
+<body data-auth="account">
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="TechHaven home">
+        <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="#1A1A24"/>
+          <text x="16" y="22" font-size="16" font-family="Jost, Arial" font-weight="700" fill="#F7F2E6" text-anchor="middle">T</text>
+        </svg>
+        <span class="logo-text">Tech<span>Haven</span></span>
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#about">About Us</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="index.html#products">Products</a></li>
+          <li class="has-dropdown">
+            <a href="#pages" class="dropdown-toggle">Pages
+              <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4l3.5 3.5L9.5 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <ul class="dropdown">
+              <li><a href="account.html">My Account</a></li>
+              <li><a href="index.html#categories">Categories</a></li>
+              <li><a href="index.html#testimonials">Testimonials</a></li>
+              <li><a href="index.html#blog">Blog</a></li>
+              <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="searchToggle" aria-label="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div id="authZone"></div>
+        <button class="icon-btn cart-btn" aria-label="Cart (0 items)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 10V6a3 3 0 0 1 6 0v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="cart-count">0</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="search-bar" id="searchBar">
+      <div class="container search-inner">
+        <input type="search" id="productSearch" placeholder="Search products, brands, categories…" aria-label="Search products" />
+        <button class="btn btn-dark search-submit">Search</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ ACCOUNT ============ -->
+  <main>
+    <section class="account-page">
+      <div class="container">
+        <div class="account-head">
+          <span class="breadcrumb"><a href="index.html">Home</a> / <span>My Account</span></span>
+          <h1>My <span class="accent-underline">Account</span></h1>
+          <p>Manage your profile and track your orders.</p>
+        </div>
+
+        <div class="account-grid">
+          <!-- Profile card -->
+          <aside class="profile-card">
+            <div class="profile-avatar" id="acAvatar">?</div>
+            <h2 id="acName">Loading…</h2>
+            <span class="pc-role" id="acRole">customer</span>
+            <div class="profile-meta">
+              <div class="pm-row"><span>Email</span><span id="acEmail">—</span></div>
+              <div class="pm-row"><span>Member since</span><span id="acSince">—</span></div>
+              <div class="pm-row"><span>User ID</span><span id="acId">—</span></div>
+            </div>
+            <button class="btn btn-accent" id="acSignOut">Sign Out</button>
+          </aside>
+
+          <!-- Orders -->
+          <div class="account-panel">
+            <div class="ap-head">
+              <h3>Order History</h3>
+              <span class="ap-count" id="acOrderCount"></span>
+            </div>
+            <div class="orders-list" id="acOrders"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="index.html" class="logo logo-light">
+            <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+              <rect width="32" height="32" rx="9" fill="#F7F2E6"/>
+              <text x="16" y="22" font-size="16" font-family="Jost, Arial" font-weight="700" fill="#1A1A24" text-anchor="middle">T</text>
+            </svg>
+            <span class="logo-text">Tech<span>Haven</span></span>
+          </a>
+          <p>Hand-picked electronics, audio and smart gear at honest prices with fast, free delivery.</p>
+          <div class="social-icons">
+            <a href="index.html#contact" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h2.5V4.5H14C11.8 4.5 10 6.3 10 8.5v2H7.5V14H10v6h3.5v-6h2.5l.5-3.5h-3V8.5c0-.3.2-.5.5-.5z"/></svg>
+            </a>
+            <a href="index.html#contact" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+            </a>
+            <a href="index.html#contact" aria-label="X">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 3h3l-7 8 8.2 10h-6.4l-5-6.1L8 21H5l7.5-8.6L4.5 3H11l4.6 5.6L17.5 3zm-1.1 16h1.7L8.4 4.8H6.6L16.4 19z"/></svg>
+            </a>
+            <a href="index.html#contact" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.5 7.2a3 3 0 0 0-2.1-2.1C18.5 4.5 12 4.5 12 4.5s-6.5 0-8.4.6A3 3 0 0 0 1.5 7.2 32 32 0 0 0 1 12a32 32 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.6 8.4.6 8.4.6s6.5 0 8.4-.6a3 3 0 0 0 2.1-2.1A32 32 0 0 0 23 12a32 32 0 0 0-.5-4.8zM9.8 15.5v-7l6 3.5-6 3.5z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="shop.html">All Products</a></li>
+            <li><a href="shop.html">Audio &amp; Headphones</a></li>
+            <li><a href="shop.html">Laptop &amp; Computers</a></li>
+            <li><a href="shop.html">Smart Gadgets</a></li>
+            <li><a href="shop.html">Accessories &amp; Gear</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="index.html#about">About Us</a></li>
+            <li><a href="index.html#products">Best Sellers</a></li>
+            <li><a href="index.html#featured">Featured Products</a></li>
+            <li><a href="index.html#categories">Categories</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul class="contact-list">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+              <span>123 Market Street, Tech City, TC 1001</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16l-8 8L4 4zm0 2.2V19h16V6.2l-8 8-8-8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              <span>hello@techhaven.com</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c0 8.8 6.2 15 15 15h1v-4l-4-1.5-1.5 1.5c-3-.6-5.4-3-6-6L10 9.5 8.5 5.5H5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              <span>+1 (800) 555-0100</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 TechHaven. All rights reserved.</p>
+        <ul class="payment-icons">
+          <li>VISA</li>
+          <li>MASTERCARD</li>
+          <li>PAYPAL</li>
+          <li>APPLE PAY</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ CART DRAWER ============ -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Shopping cart">
+    <div class="drawer-head">
+      <h3>Your Cart <span id="cartCountLabel"></span></h3>
+      <button class="drawer-close" id="drawerClose" aria-label="Close cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="drawer-items" id="drawerItems"></div>
+    <div class="drawer-foot">
+      <div class="drawer-subtotal"><span>Subtotal</span><strong id="drawerSubtotal">$0.00</strong></div>
+      <p class="drawer-note">Shipping and taxes calculated at checkout.</p>
+      <button class="btn btn-dark drawer-checkout" id="drawerCheckout">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- ============ CHECKOUT OVERLAY ============ -->
+  <div class="checkout-overlay" id="checkoutOverlay" aria-hidden="true">
+    <div class="checkout-modal">
+      <div class="checkout-head">
+        <div class="checkout-steps">
+          <span class="step active" id="stepLabel1">Shipping</span>
+          <span class="step-line"></span>
+          <span class="step" id="stepLabel2">Review</span>
+        </div>
+        <button class="checkout-close" id="checkoutClose" aria-label="Close checkout">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="checkout-body">
+        <div class="checkout-step-panel active" id="stepShipping">
+          <h4>Shipping Details</h4>
+          <form id="shippingForm" novalidate>
+            <input type="text" name="name" placeholder="Full name" autocomplete="name" />
+            <input type="email" name="email" placeholder="Email address" autocomplete="email" />
+            <input type="text" name="address" placeholder="Street address" autocomplete="street-address" />
+            <div class="form-row">
+              <input type="text" name="city" placeholder="City" autocomplete="address-level2" />
+              <input type="text" name="zip" placeholder="ZIP / Postal code" autocomplete="postal-code" />
+            </div>
+            <p class="form-error" id="shippingError"></p>
+            <button type="submit" class="btn btn-dark checkout-next">Continue to Review</button>
+          </form>
+        </div>
+
+        <div class="checkout-step-panel" id="stepReview">
+          <h4>Review Order</h4>
+          <div class="review-items" id="reviewItems"></div>
+          <div class="review-totals">
+            <div class="review-row"><span>Subtotal</span><strong id="reviewSubtotal">$0.00</strong></div>
+            <div class="review-row"><span>Shipping</span><span>Free</span></div>
+            <div class="review-row total"><span>Total</span><strong id="reviewTotal">$0.00</strong></div>
+          </div>
+          <div class="review-ship" id="reviewShipInfo"></div>
+          <button class="btn btn-dark checkout-place" id="placeOrder">Place Order</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SUCCESS MODAL ============ -->
+  <div class="success-modal" id="successModal" aria-hidden="true">
+    <div class="success-card">
+      <div class="success-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h3>Order Placed!</h3>
+      <p>Thank you for shopping with TechHaven. Your order <strong id="orderNumber"></strong> has been confirmed and is on its way.</p>
+      <button class="btn btn-dark" id="successClose">Continue Shopping</button>
+    </div>
+  </div>
+
+  <!-- ============ BACK TO TOP ============ -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <script src="script.js"></script>
+  <script src="auth.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      function renderAccount() {
+        var user = window.Auth && Auth.currentUser();
+        if (!user) return;
+        var ini = (user.name || '?').trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join('') || '?';
+        var nameEl = document.getElementById('acName');
+        var roleEl = document.getElementById('acRole');
+        var emailEl = document.getElementById('acEmail');
+        var sinceEl = document.getElementById('acSince');
+        var idEl = document.getElementById('acId');
+        var avatar = document.getElementById('acAvatar');
+        if (nameEl) nameEl.textContent = user.name;
+        if (roleEl) roleEl.textContent = user.role === 'admin' ? 'Store Admin' : 'Customer';
+        if (emailEl) emailEl.textContent = user.email;
+        if (sinceEl) sinceEl.textContent = user.createdAt ? new Date(user.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) : '—';
+        if (idEl) idEl.textContent = user.id;
+        if (avatar) avatar.textContent = ini;
+      }
+
+      function renderOrders() {
+        var user = window.Auth && Auth.currentUser();
+        var wrap = document.getElementById('acOrders');
+        var count = document.getElementById('acOrderCount');
+        if (!wrap) return;
+        var all = (window.Auth && Auth.getOrders()) || [];
+        var mine = all.filter(function (o) { return o.userId === (user && user.id); });
+        if (count) count.textContent = mine.length ? mine.length + ' order' + (mine.length === 1 ? '' : 's') : 'No orders yet';
+
+        if (!mine.length) {
+          wrap.innerHTML =
+            '<div style="text-align:center;padding:34px 10px;color:var(--body)">' +
+              '<svg viewBox="0 0 24 24" width="44" height="44" style="opacity:.35;margin-bottom:12px" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 10V6a3 3 0 0 1 6 0v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>' +
+              '<p style="margin-bottom:16px">You have no orders yet.</p>' +
+              '<a class="btn btn-dark" href="shop.html">Start Shopping</a>' +
+            '</div>';
+          return;
+        }
+
+        var html = '';
+        mine.forEach(function (o) {
+          var itemsHtml = '';
+          (o.items || []).forEach(function (it) {
+            itemsHtml +=
+              '<span class="order-item-mini">' +
+                '<img src="' + it.img + '" alt="' + it.name + '" loading="lazy" />' +
+                it.name + ' &times;' + it.qty +
+              '</span>';
+          });
+          html +=
+            '<div class="order-card">' +
+              '<div class="oc-top">' +
+                '<div><div class="oc-id">' + o.number + '</div>' +
+                '<div class="oc-date">' + (o.date ? new Date(o.date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) : '') + (o.payment ? ' &middot; ' + o.payment : '') + '</div></div>' +
+                '<div class="oc-total">' + o.total + '</div>' +
+              '</div>' +
+              '<div class="order-items-mini">' + itemsHtml + '</div>' +
+            '</div>';
+        });
+        wrap.innerHTML = html;
+      }
+
+      function init() {
+        renderAccount();
+        renderOrders();
+        var signOut = document.getElementById('acSignOut');
+        if (signOut && window.Auth) signOut.addEventListener('click', function () { Auth.logout(); });
+      }
+
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+      else init();
+    })();
+  </script>
+</body>
+</html>

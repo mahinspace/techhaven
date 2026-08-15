@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — TechHaven Premium Electronics Store</title>
+  <meta name="description" content="Sign in or create your TechHaven account for a faster checkout." />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231A1A24'/%3E%3Ctext x='16' y='22' font-size='16' font-family='Arial' font-weight='bold' fill='%23F7F2E6' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="auth.css" />
+</head>
+<body>
+
+  <main class="auth-page">
+    <div class="auth-card" id="authCard">
+
+      <div class="auth-brand">
+        <a href="index.html" aria-label="TechHaven home">
+          <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="#1A1A24"/>
+            <text x="16" y="22" font-size="16" font-family="Jost, Arial" font-weight="700" fill="#F7F2E6" text-anchor="middle">T</text>
+          </svg>
+        </a>
+        <span class="logo-text">Tech<span>Haven</span></span>
+      </div>
+
+      <div class="auth-head">
+        <h1 id="authCardTitle">Welcome Back</h1>
+        <p id="authCardSub">Sign in to your TechHaven account.</p>
+      </div>
+
+      <div class="auth-tabs">
+        <a class="auth-tab" id="tabSignin" href="#signin">Sign In</a>
+        <a class="auth-tab" id="tabSignup" href="#signup">Sign Up</a>
+      </div>
+
+      <!-- ============ SIGN IN ============ -->
+      <div class="auth-panel active" id="panelSignin">
+        <form id="signinForm" novalidate>
+          <div class="auth-field">
+            <label for="signinEmail">Email <span class="req">*</span></label>
+            <div class="input-wrap">
+              <svg class="f-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16l-8 7L4 6zm0 2.2V18h16V8.2l-8 6.5-8-6.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              <input type="email" id="signinEmail" name="email" placeholder="you@example.com" autocomplete="email" />
+            </div>
+            <p class="field-error"></p>
+          </div>
+
+          <div class="auth-field">
+            <label for="signinPw">Password <span class="req">*</span></label>
+            <div class="input-wrap">
+              <svg class="f-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <input type="password" id="signinPw" name="password" placeholder="Enter your password" autocomplete="current-password" />
+              <button type="button" class="toggle-pw" aria-label="Show password">
+                <svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+              </button>
+            </div>
+            <p class="field-error"></p>
+          </div>
+
+          <div class="auth-row">
+            <label class="remember">
+              <input type="checkbox" id="signinRemember" checked /> Remember me
+            </label>
+            <a class="forgot-link" href="auth.html?mode=forgot">Forgot password?</a>
+          </div>
+
+          <div class="auth-alert" id="signinAlert" style="display:none"></div>
+
+          <button type="submit" class="btn btn-dark btn-block" id="signinBtn">Sign In</button>
+        </form>
+
+        <p class="auth-switch">New to TechHaven? <a href="auth.html?mode=signup">Create an account</a></p>
+
+        <div class="demo-box">
+          <strong>Demo account:</strong> sign in as <code>admin@techhaven.store</code> with password <code>Admin123!</code> to manage the store.
+        </div>
+      </div>
+
+      <!-- ============ SIGN UP ============ -->
+      <div class="auth-panel" id="panelSignup">
+        <form id="signupForm" novalidate>
+          <div class="auth-field">
+            <label for="signupName">Full name <span class="req">*</span></label>
+            <div class="input-wrap">
+              <svg class="f-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <input type="text" id="signupName" name="name" placeholder="Jane Doe" autocomplete="name" />
+            </div>
+            <p class="field-error"></p>
+          </div>
+
+          <div class="auth-field">
+            <label for="signupEmail">Email <span class="req">*</span></label>
+            <div class="input-wrap">
+              <svg class="f-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16l-8 7L4 6zm0 2.2V18h16V8.2l-8 6.5-8-6.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              <input type="email" id="signupEmail" name="email" placeholder="you@example.com" autocomplete="email" />
+            </div>
+            <p class="field-error"></p>
+          </div>
+
+          <div class="auth-field">
+            <label for="signupPw">Password <span class="req">*</span></label>
+            <div class="input-wrap">
+              <svg class="f-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <input type="password" id="signupPw" name="password" placeholder="Minimum 8 characters" autocomplete="new-password" />
+              <button type="button" class="toggle-pw" aria-label="Show password">
+                <svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+              </button>
+            </div>
+            <div class="password-strength"><span id="pwMeter"></span></div>
+            <p class="pw-hint" id="pwHint"></p>
+            <p class="field-error"></p>
+          </div>
+
+          <div class="auth-field">
+            <label for="signupConfirm">Confirm password <span class="req">*</span></label>
+            <div class="input-wrap">
+              <svg class="f-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <input type="password" id="signupConfirm" name="confirm" placeholder="Repeat your password" autocomplete="new-password" />
+              <button type="button" class="toggle-pw" aria-label="Show password">
+                <svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+              </button>
+            </div>
+            <p class="field-error"></p>
+          </div>
+
+          <div class="auth-alert" id="signupAlert" style="display:none"></div>
+
+          <button type="submit" class="btn btn-dark btn-block" id="signupBtn">Create Account</button>
+        </form>
+
+        <p class="auth-switch">Already have an account? <a href="auth.html?mode=signin">Sign in</a></p>
+      </div>
+
+      <!-- ============ FORGOT PASSWORD ============ -->
+      <div class="auth-panel" id="panelForgot">
+        <form id="forgotForm" novalidate>
+          <div class="auth-field">
+            <label for="forgotEmail">Email <span class="req">*</span></label>
+            <div class="input-wrap">
+              <svg class="f-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16l-8 7L4 6zm0 2.2V18h16V8.2l-8 6.5-8-6.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              <input type="email" id="forgotEmail" name="email" placeholder="you@example.com" autocomplete="email" />
+            </div>
+            <p class="field-error"></p>
+          </div>
+
+          <div class="auth-alert" id="forgotAlert" style="display:none"></div>
+          <div class="reset-link-box" id="forgotDemo" style="display:none"></div>
+
+          <button type="submit" class="btn btn-dark btn-block" id="forgotBtn">Send Reset Link</button>
+        </form>
+
+        <p class="auth-switch"><a href="auth.html?mode=signin">&larr; Back to sign in</a></p>
+      </div>
+
+      <!-- ============ RESET PASSWORD ============ -->
+      <div class="auth-panel" id="panelReset">
+        <form id="resetForm" novalidate>
+          <div class="auth-field">
+            <label for="resetPw">New password <span class="req">*</span></label>
+            <div class="input-wrap">
+              <svg class="f-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <input type="password" id="resetPw" name="password" placeholder="Minimum 8 characters" autocomplete="new-password" />
+              <button type="button" class="toggle-pw" aria-label="Show password">
+                <svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+              </button>
+            </div>
+            <p class="field-error"></p>
+          </div>
+
+          <div class="auth-field">
+            <label for="resetConfirm">Confirm new password <span class="req">*</span></label>
+            <div class="input-wrap">
+              <svg class="f-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <input type="password" id="resetConfirm" name="confirm" placeholder="Repeat your password" autocomplete="new-password" />
+              <button type="button" class="toggle-pw" aria-label="Show password">
+                <svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+              </button>
+            </div>
+            <p class="field-error"></p>
+          </div>
+
+          <div class="auth-alert" id="resetAlert" style="display:none"></div>
+
+          <button type="submit" class="btn btn-dark btn-block" id="resetBtn">Reset Password</button>
+        </form>
+
+        <p class="auth-switch"><a href="auth.html?mode=signin">&larr; Back to sign in</a></p>
+      </div>
+
+      <p class="auth-foot">&copy; 2026 TechHaven. All rights reserved.</p>
+    </div>
+  </main>
+
+  <script src="auth.js"></script>
+</body>
+</html>
